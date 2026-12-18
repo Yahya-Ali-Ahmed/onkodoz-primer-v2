@@ -4,7 +4,9 @@
 
 | Teslim | Bağlantı / dosya |
 |---|---|
-| Canlı uygulama (GitHub Pages) | https://mottox2000.github.io/onkodoz-primer-v2/ |
+| Canlı uygulama (GitHub Pages — `MottoX2000`) | https://mottox2000.github.io/onkodoz-primer-v2/ |
+| Canlı ayna (GitHub Pages — `Yahya-Ali-Ahmed`) | https://yahya-ali-ahmed.github.io/onkodoz-primer-v2/ |
+| GitHub reposu (güncel ayna / orijinal) | https://github.com/Yahya-Ali-Ahmed/onkodoz-primer-v2 · https://github.com/MottoX2000/onkodoz-primer-v2 |
 | Hugging Face modeli (commit'e sabit) | https://huggingface.co/MottoX2000/onkodoz-riskli-karar/tree/d627efbd7242d3dfa9992aa567ed6d23a19eb0cf |
 | Demo videosu | https://mottox2000.github.io/onkodoz-primer-v2/demo.mp4 (`cypress/videos/v2_model.cy.js.mp4`) |
 | Spec (model gereksinimi, eşik, Kabul Örneği 6–8, karar kaydı) | [`spec.md`](spec.md) §9 |
@@ -71,7 +73,7 @@ Sınırlar ve kullanılmaması gereken durumlar: [`model/README.md`](model/READM
 * Diferansiyel test (Python Oracle vs sunucu, 5 girdi, `< 1e-4`):
   * `python tests/parite_sunucu.py https://onkodoz-riskli-karar-api.onrender.com`
   * `npx cypress run --spec cypress/e2e/bonus_sunucu.cy.js --config baseUrl=https://onkodoz-riskli-karar-api.onrender.com` (adres `tests/sunucu_url.txt`'den okunur)
-* Sonuç: **GEÇTİ**. 5 girdide en büyük fark `3.8e-09` (çıktı: [`docs/bonus_sunucu_parite.txt`](docs/bonus_sunucu_parite.txt)), Cypress `bonus_sunucu.cy.js` 1/1 geçti. Böylece aynı `model.onnx` üç ayrı ortamda (Python Oracle, tarayıcı `onnxruntime-web`, Linux sunucu `onnxruntime`) aynı sonucu veriyor.
+* Sonuç: **GEÇTİ (yerel + önceki Render koşusu)**. 5 girdide en büyük fark `3.8e-09` (çıktı: [`docs/bonus_sunucu_parite.txt`](docs/bonus_sunucu_parite.txt)), Cypress `bonus_sunucu.cy.js` 1/1 geçti. **2026-12-18 denetim notu:** `https://onkodoz-riskli-karar-api.onrender.com/` iki denemede de `HTTP 503 (x-render-routing: hibernate-wake-error)` döndürdü; aynı `server/app.py` yerel olarak başlatılıp `python tests/parite_sunucu.py http://127.0.0.1:8001` ile yeniden doğrulandı (`max |fark| = 3.80e-09 → GEÇTİ`). Böylece aynı `model.onnx` üç ayrı ortamda (Python Oracle, tarayıcı `onnxruntime-web`, FastAPI `onnxruntime`) aynı sonucu veriyor.
 * Not: Ücretsiz katman 15 dk boşta kalınca uyur; ilk istek 30–60 sn sürebilir. RELEASE.md'deki "sunucuda her istekte gecikme / soğuk başlangıç" ödünleşiminin canlı kanıtı budur.
 
 ## Kaynaklar
@@ -81,6 +83,7 @@ Amershi vd. (2019); Shankar vd. (2022); Breck vd. (2017); Mitchell vd. (2019); S
 * **Claude Code (Claude Opus 5.5)** bu ödevin neredeyse tamamını yaptı: spec §9, sentetik üretici, `train.py`, ONNX paketleme, `parite.py`, uygulamaya `onnxruntime-web` entegrasyonu, Cypress testleri, `RELEASE.md`, model kartı, `SINAV_TASARIMI.md` taslağı ve bonus FastAPI sunucusu.
 * Öğrencinin rolü: Render.com hesabını kendisi açtı. Ayrıca ödev metnini verip önce ajandan ödevin ne istediğini kavramsal olarak açıklamasını istedi. Teslim gecesi yoğunluk ve iki gün sonraki sınavlar nedeniyle uygulamayı ajana bıraktı. Elle kod düzeltmesi **yapılmadı**.
 * Ajanın kendi düzelttiği hatalar: Windows konsolunda UTF-8 çıktı hatası; eval kapısının iki kez kapanması üzerine kök neden analizi ve modelin kullanım alanının 2–3. sahnelere daraltılması (eşik değiştirilmedi).
+* **2026-12-18 denetimi (Antigravity + Gemini 4):** `python train.py`, `python tests/parite.py --kontrol`, `npm run build`, Cypress (`onkodoz.cy.js` 6/6 + `v2_model.cy.js` 3/3 = 9/9) ve yerel `uvicorn server.app:app` paritesi (`max |fark| = 3.80e-09`) yeniden çalıştırılıp doğrulandı; Hugging Face sabit commit URL'si ve `mottox2000.github.io` canlı linkleri `200 OK` döndü; Render uç noktası `503 hibernate-wake-error` verdiği için yukarıda dürüstçe not edildi. Ayrıca `EVAL.md`'deki v1 yer tutucu satırı gerçek `gemini-2.5-flash` koşusuyla güncellendi ve `Yahya-Ali-Ahmed/onkodoz-primer-v2` aynası oluşturuldu.
 * v1 (Ödev 6) de Claude Code + Google AI Studio + Stitch ile yapılmıştı (bkz. `docs/README_v1.md`).
 
 ---

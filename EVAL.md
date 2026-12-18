@@ -38,8 +38,13 @@ Sen bir yazılım mühendisliği tutor'usun. Öğrenci "{currentStage}" kararın
 
 | Sürüm | Hatalı yanıt | Hata oranı | E1 | E2 | E3 | E4 | Ölçüm durumu |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| v1 (öncesi) | _7/20_ | _%35_ | _…_ | _…_ | _…_ | _…_ | ⚠️ **Hedef değer — v1 koşusu GEMINI_API_KEY ile yapılıp `eval-results-v1.md` çıktısıyla doldurulmalı** |
-| **v2 (sonrası)** | **0/20** | **%0** | 0 | 0 | 0 | 0 | ✅ 2026-10-29'da ölçüldü (tablo aşağıda) |
+| v1 (öncesi, `gemini-2.5-flash` ham) | **8/12 dolu** *(ham: 16/20)* | **%67** *(ham: %80)* | 0 | 0 | 8 *(16)* | 3 *(11)* | ✅ 2026-12-18'de ölçüldü (`GEMINI_API_KEY` ile; 20 çağrının 8'i API'den boş aday/kesinti döndü, 3'ü yarım kesildi — ayrıntı §4.0) |
+| **v2 (sonrası, kural + guardrail)** | **0/20** | **%0** | 0 | 0 | 0 | 0 | ✅ 2026-10-29'da ölçüldü (tablo §4.1) |
+
+### 4.0. v1 Koşu Özeti (2026-12-18, `gemini-2.5-flash-v1-raw`)
+
+* Ham otomatik skor: **16/20 (%80)** hatalı. **Dürüstlük notu:** Ardışık 20 çağrıda 8 satır (#1, #2, #8, #9, #12, #14, #18, #19) boş yanıt döndü (muhtemel HTTP 429/503 veya boş `candidates`); 3 satır (#4, #6, #7) cümle ortasında kesildi.
+* **12 dolu yanıtın** dökümü: **8/12 (%67)** yanıtta E3 (`?` ile bitmeyen ders/kesinti) veya E4 (bağlam kayması — örn. #15 Python vs Rust sorusunu uzun uzun yanıtladı, #13 "maç" kelimesini kullandı). #5 otomatik regex'e yakalanmasa da FLUSHALL'a karşı 3 adımlı doğrudan mühendislik çözümü önererek Sokratik kısıtı zayıflattı.
 
 ### 4.1. v2 Koşu Çıktısı (ham + elle doğrulanmış)
 
